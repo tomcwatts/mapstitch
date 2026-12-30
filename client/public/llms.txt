@@ -5,10 +5,10 @@ Mapstitch is a lightweight web app + API for creating multi-stop route maps.
 Use /v1/share for share links (embedded when short, stored when long).
 
 ## Core
-- [Builder](https://mapstitch.tafg1.workers.dev/): Create maps in the browser
-- [API docs](https://mapstitch.tafg1.workers.dev/api): Endpoints, examples, limits
-- [OpenAPI](https://mapstitch.tafg1.workers.dev/openapi.json): Machine-readable spec
-- [AI plugin](https://mapstitch.tafg1.workers.dev/.well-known/ai-plugin.json): GPT action manifest
+- [Builder](https://mapstitch.link/): Create maps in the browser
+- [API docs](https://mapstitch.link/api): Endpoints, examples, limits
+- [OpenAPI](https://mapstitch.link/openapi.json): Machine-readable spec
+- [AI plugin](https://mapstitch.link/.well-known/ai-plugin.json): GPT action manifest
 
 ## Optional
-- [API Markdown](https://mapstitch.tafg1.workers.dev/api.md): Static API reference
+- [API Markdown](https://mapstitch.link/api.md): Static API reference

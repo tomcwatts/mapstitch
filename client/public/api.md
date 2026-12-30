@@ -7,7 +7,7 @@ Mapstitch turns ordered stops into a shareable, mobile-friendly map with live GP
 ### Create a share link
 
 ```bash
-curl -X POST https://mapstitch.tafg1.workers.dev/v1/share \
+curl -X POST https://mapstitch.link/v1/share \
   -H "Content-Type: application/json" \
   -d '{
     "title": "SF Afternoon",
@@ -22,7 +22,7 @@ curl -X POST https://mapstitch.tafg1.workers.dev/v1/share \
 ### Create a stored plan
 
 ```bash
-curl -X POST https://mapstitch.tafg1.workers.dev/v1/plans \
+curl -X POST https://mapstitch.link/v1/plans \
   -H "Content-Type: application/json" \
   -d '{
     "title": "SF Afternoon",
@@ -46,7 +46,7 @@ curl -X POST https://mapstitch.tafg1.workers.dev/v1/plans \
 ### Preview a route
 
 ```bash
-curl -X POST https://mapstitch.tafg1.workers.dev/v1/preview-route \
+curl -X POST https://mapstitch.link/v1/preview-route \
   -H "Content-Type: application/json" \
   -d '{
     "stops": [
@@ -59,19 +59,19 @@ curl -X POST https://mapstitch.tafg1.workers.dev/v1/preview-route \
 ### Geocode a place
 
 ```bash
-curl "https://mapstitch.tafg1.workers.dev/v1/geocode?q=Coit%20Tower&limit=3"
+curl "https://mapstitch.link/v1/geocode?q=Coit%20Tower&limit=3"
 ```
 
 ## Agent integration
 
-- OpenAPI spec: https://mapstitch.tafg1.workers.dev/openapi.json
-- AI plugin manifest: https://mapstitch.tafg1.workers.dev/.well-known/ai-plugin.json
+- OpenAPI spec: https://mapstitch.link/openapi.json
+- AI plugin manifest: https://mapstitch.link/.well-known/ai-plugin.json
 
 ## No-code recipes
 
 **n8n / Make**
 1. HTTP Request → POST
-2. URL: `https://mapstitch.tafg1.workers.dev/v1/share`
+2. URL: `https://mapstitch.link/v1/share`
 3. Body: JSON (same as the curl example)
 4. Use the returned `url` in a message step
 

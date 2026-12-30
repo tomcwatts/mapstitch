@@ -5,7 +5,7 @@
     "version": "0.1.0",
     "description": "Create routed plans, share maps, and preview routes with Mapstitch."
   },
-  "servers": [{ "url": "https://mapstitch.tafg1.workers.dev" }, { "url": "http://localhost:3002" }],
+  "servers": [{ "url": "https://mapstitch.link" }, { "url": "http://localhost:3002" }],
   "paths": {
     "/healthz": {
       "get": {
