@@ -1,0 +1,13 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Mapstitch",
+  "name_for_model": "mapstitch",
+  "description_for_human": "Create and share waypoint maps with routes using Mapstitch.",
+  "description_for_model": "Create routed plans, share map URLs, and preview routes for lists of stops with Mapstitch.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "https://mapstitch.tafg1.workers.dev/openapi.json",
+    "is_user_authenticated": false
+  }
+}

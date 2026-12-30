@@ -1,0 +1,14 @@
+# Mapstitch
+> Mapstitch turns ordered stops into a shareable, mobile-friendly map with live GPS.
+
+Mapstitch is a lightweight web app + API for creating multi-stop route maps.
+Use /v1/share for share links (embedded when short, stored when long).
+
+## Core
+- [Builder](https://mapstitch.tafg1.workers.dev/): Create maps in the browser
+- [API docs](https://mapstitch.tafg1.workers.dev/api): Endpoints, examples, limits
+- [OpenAPI](https://mapstitch.tafg1.workers.dev/openapi.json): Machine-readable spec
+- [AI plugin](https://mapstitch.tafg1.workers.dev/.well-known/ai-plugin.json): GPT action manifest
+
+## Optional
+- [API Markdown](https://mapstitch.tafg1.workers.dev/api.md): Static API reference

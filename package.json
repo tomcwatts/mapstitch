@@ -1,0 +1,53 @@
+{
+  "name": "mapstitch",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev:client": "vite",
+    "dev:server": "PORT=3002 tsx watch server/index.ts",
+    "dev": "concurrently -k -n server,client -c green,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "NODE_ENV=production tsx server/index.ts",
+    "typecheck": "tsc -p client/tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit",
+    "test": "tsx tests/run-tests.ts",
+    "test:unit": "vitest run --config vitest.config.ts --dir tests/unit",
+    "test:api": "vitest run --config vitest.config.ts --dir tests/api",
+    "test:e2e": "playwright test --config playwright.config.ts",
+    "test:serve": "NODE_ENV=production PORT=3100 BASE_URL=http://localhost:3100 ROUTE_SERVICE_URL=http://localhost:3101 GEOAPIFY_API_KEY= ROUTE_RATE_LIMIT_PER_MIN=0 GEOCODE_BASE_URL=http://localhost:3101 PLAN_TEXT_RATE_LIMIT_PER_MIN=0 SAVE_RATE_LIMIT_PER_MIN=0 GEOCODE_CONTACT=test@example.com CORS_ORIGINS=http://localhost:3100 PLAN_DB_PATH=./data/test-plans.db tsx server/index.ts",
+    "test:serve:cloudflare": "tsx tests/serve-cloudflare.ts",
+    "test:mocks": "PORT=3101 tsx tests/mocks/mock-services.ts"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^6.0.0",
+    "@hono/node-server": "^2.2.0",
+    "@hugeicons/core-free-icons": "^3.3.0",
+    "@hugeicons/react": "^1.1.5",
+    "better-sqlite3": "^11.10.0",
+    "hono": "^5.0.6",
+    "maplibre-gl": "^5.24.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "wouter": "^3.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.53.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.6.3",
+    "vite": "^7.1.9",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

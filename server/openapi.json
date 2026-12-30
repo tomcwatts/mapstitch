@@ -1,0 +1,485 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Mapstitch API",
+    "version": "0.1.0",
+    "description": "Create routed plans, share maps, and preview routes with Mapstitch."
+  },
+  "servers": [{ "url": "https://mapstitch.tafg1.workers.dev" }, { "url": "http://localhost:3002" }],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HealthResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/geocode": {
+      "get": {
+        "summary": "Geocode a search query",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "minLength": 2 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "minimum": 1, "maximum": 10 }
+          },
+          {
+            "name": "near",
+            "in": "query",
+            "required": false,
+            "description": "Prefer places around this point, as latitude,longitude",
+            "schema": { "type": "string", "example": "51.5,-0.1" }
+          },
+          {
+            "name": "suggest",
+            "in": "query",
+            "required": false,
+            "description": "Set to 1 to match incomplete text while someone is typing",
+            "schema": { "type": "string", "enum": ["1"] }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Results",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GeocodeResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid query" },
+          "429": { "description": "Rate limited" },
+          "502": { "description": "Upstream geocoder error" }
+        }
+      }
+    },
+    "/v1/preview-route": {
+      "post": {
+        "summary": "Preview a route without creating a plan",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PreviewRouteInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PreviewRouteResponse" }
+              }
+            }
+          },
+          "424": { "description": "Routing failed" },
+          "429": { "description": "Rate limit exceeded" }
+        }
+      }
+    },
+    "/v1/plans": {
+      "post": {
+        "summary": "Create a routed plan (stored)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreatePlanInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CreatedPlanResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid input" },
+          "429": { "description": "Too many maps saved" }
+        }
+      }
+    },
+    "/v1/plans/{slug}": {
+      "get": {
+        "summary": "Fetch a plan by slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlanResponse" }
+              }
+            }
+          },
+          "404": { "description": "Plan not found" }
+        }
+      },
+      "put": {
+        "summary": "Update a managed plan",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "security": [{ "ManagementBearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreatePlanInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlanResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid input" },
+          "429": { "description": "Too many maps saved" },
+          "401": { "description": "Missing management token" },
+          "403": { "description": "Invalid management token" },
+          "404": { "description": "Plan not found" }
+        }
+      },
+      "delete": {
+        "summary": "Delete a managed plan",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "security": [{ "ManagementBearer": [] }],
+        "responses": {
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["deleted"],
+                  "properties": { "deleted": { "type": "boolean" } }
+                }
+              }
+            }
+          },
+          "401": { "description": "Missing management token" },
+          "403": { "description": "Invalid management token" },
+          "404": { "description": "Plan not found" }
+        }
+      }
+    },
+    "/v1/plans/{slug}/manage": {
+      "get": {
+        "summary": "Fetch a plan for editing",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "security": [{ "ManagementBearer": [] }],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlanResponse" }
+              }
+            }
+          },
+          "401": { "description": "Missing management token" },
+          "403": { "description": "Invalid management token" },
+          "404": { "description": "Plan not found" }
+        }
+      }
+    },
+    "/v1/plans/{slug}/extend": {
+      "post": {
+        "summary": "Extend a managed plan expiration",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "security": [{ "ManagementBearer": [] }],
+        "responses": {
+          "200": {
+            "description": "Extended",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/PlanResponse" }
+              }
+            }
+          },
+          "401": { "description": "Missing management token" },
+          "403": { "description": "Invalid management token" },
+          "404": { "description": "Plan not found" }
+        }
+      }
+    },
+    "/v1/share": {
+      "post": {
+        "summary": "Create a share link (routes by default)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ShareInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ShareResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid input" },
+          "429": { "description": "Too many maps saved" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ManagementBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Per-plan private edit token returned only when the plan is created."
+      }
+    },
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "required": ["status", "name", "version", "time"],
+        "properties": {
+          "status": { "type": "string" },
+          "name": { "type": "string" },
+          "version": { "type": "string" },
+          "time": { "type": "string" }
+        }
+      },
+      "StopInput": {
+        "type": "object",
+        "required": ["name", "lat", "lng"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string", "maxLength": 200 },
+          "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+          "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+          "note": { "type": "string", "maxLength": 500 },
+          "legMode": { "type": "string", "enum": ["route", "flight"] }
+        }
+      },
+      "RouteInput": {
+        "type": "object",
+        "required": ["coordinates"],
+        "properties": {
+          "coordinates": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          },
+          "distance_m": { "type": "number" },
+          "duration_s": { "type": "number" }
+        }
+      },
+      "RouteInfo": {
+        "type": "object",
+        "required": ["geometry"],
+        "properties": {
+          "geometry": {
+            "type": "object",
+            "required": ["type", "coordinates"],
+            "properties": {
+              "type": { "type": "string" },
+              "coordinates": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number" }
+                }
+              }
+            }
+          },
+          "distance_m": { "type": "number" },
+          "duration_s": { "type": "number" }
+        }
+      },
+      "CreatePlanInput": {
+        "type": "object",
+        "required": ["stops"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 200 },
+          "stops": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": { "$ref": "#/components/schemas/StopInput" }
+          },
+          "route": { "$ref": "#/components/schemas/RouteInput" },
+          "routing": { "type": "string", "enum": ["auto", "none"] }
+        }
+      },
+      "ShareInput": {
+        "type": "object",
+        "required": ["stops"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 200, "nullable": true },
+          "slug": { "type": "string", "maxLength": 120 },
+          "routing": { "type": "string", "enum": ["auto", "none"] },
+          "managed": { "type": "boolean" },
+          "stops": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": { "$ref": "#/components/schemas/StopInput" }
+          },
+          "route": { "$ref": "#/components/schemas/RouteInput" }
+        }
+      },
+      "PlanResponse": {
+        "type": "object",
+        "required": ["slug", "url", "title", "stops", "route", "createdAt", "expiresAt"],
+        "properties": {
+          "slug": { "type": "string" },
+          "url": { "type": "string" },
+          "title": { "type": "string", "nullable": true },
+          "stops": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/StopInput" }
+          },
+          "route": { "$ref": "#/components/schemas/RouteInfo", "nullable": true },
+          "routing_failed": { "type": "boolean" },
+          "createdAt": { "type": "string" },
+          "updatedAt": { "type": "string" },
+          "expiresAt": { "type": "string" }
+        }
+      },
+      "ManagementInfo": {
+        "type": "object",
+        "required": ["url", "token"],
+        "properties": {
+          "url": { "type": "string" },
+          "token": { "type": "string" }
+        }
+      },
+      "CreatedPlanResponse": {
+        "allOf": [
+          { "$ref": "#/components/schemas/PlanResponse" },
+          {
+            "type": "object",
+            "properties": {
+              "management": { "$ref": "#/components/schemas/ManagementInfo" }
+            }
+          }
+        ]
+      },
+      "ShareResponse": {
+        "type": "object",
+        "required": ["slug", "data", "url", "mode", "routed"],
+        "properties": {
+          "slug": { "type": "string" },
+          "data": { "type": "string" },
+          "url": { "type": "string" },
+          "mode": { "type": "string", "enum": ["embedded", "stored"] },
+          "routed": { "type": "boolean" },
+          "reason": { "type": "string", "enum": ["url_too_long", "routing_failed"] },
+          "routing_failed": { "type": "boolean" },
+          "management": { "$ref": "#/components/schemas/ManagementInfo" }
+        }
+      },
+      "PreviewRouteInput": {
+        "type": "object",
+        "required": ["stops"],
+        "properties": {
+          "stops": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 50,
+            "items": { "$ref": "#/components/schemas/StopInput" }
+          }
+        }
+      },
+      "PreviewRouteResponse": {
+        "type": "object",
+        "required": ["route"],
+        "properties": {
+          "route": { "$ref": "#/components/schemas/RouteInfo" }
+        }
+      },
+      "GeocodeResult": {
+        "type": "object",
+        "properties": {
+          "place_id": { "oneOf": [{ "type": "string" }, { "type": "integer" }] },
+          "display_name": { "type": "string" },
+          "lat": { "type": "string" },
+          "lon": { "type": "string" },
+          "boundingbox": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "kind": { "type": "string", "description": "What was found, such as city or amenity" },
+          "match": { "type": "string", "description": "How the text matched" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      },
+      "GeocodeResponse": {
+        "type": "array",
+        "items": { "$ref": "#/components/schemas/GeocodeResult" }
+      }
+    }
+  }
+}

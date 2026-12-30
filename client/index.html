@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // For a minute after a deploy, a page can ask for code that has not reached every
+      // server yet. Try again for a while instead of staying blank.
+      addEventListener(
+        "error",
+        (event) => {
+          const url = event.target?.src || event.target?.href || "";
+          if (!url.includes("/assets/")) return;
+          try {
+            const tries = JSON.parse(sessionStorage.getItem("load-retries") || "[]");
+            const recent = tries.filter((time) => time > Date.now() - 120000);
+            if (recent.length >= 20) return;
+            sessionStorage.setItem("load-retries", JSON.stringify([...recent, Date.now()]));
+            setTimeout(() => location.reload(), recent.length ? 3000 : 500);
+          } catch {}
+        },
+        true,
+      );
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Mapstitch turns ordered stops into a shareable, mobile-friendly map with live GPS."
+    />
+    <meta property="og:site_name" content="Mapstitch" />
+    <meta property="og:title" content="Mapstitch" />
+    <meta
+      property="og:description"
+      content="Turn ordered stops into a shareable, mobile-friendly map with live GPS."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mapstitch.tafg1.workers.dev" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Mapstitch" />
+    <meta
+      name="twitter:description"
+      content="Turn ordered stops into a shareable, mobile-friendly map with live GPS."
+    />
+    <title>Mapstitch</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

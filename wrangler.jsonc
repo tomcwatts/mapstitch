@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mapstitch",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Pages are served as plain files, which is free and unlimited. Only these paths run code.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/healthz", "/openapi.json", "/.well-known/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mapstitch",
+      // Replace with your own: npx wrangler d1 create mapstitch
+      "database_id": "c496059c-0d3e-4492-870b-17fe22bc3649",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Reads pasted plans. The free plan includes a daily allowance, then requests fail; it never bills.
+  "ai": { "binding": "AI" },
+  // Requests allowed per minute. OSRM_LIMITER protects the community routing server.
+  "ratelimits": [
+    { "name": "ROUTE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "GEOCODE_LIMITER", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    { "name": "OSRM_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+    { "name": "PLAN_TEXT_LIMITER", "namespace_id": "1004", "simple": { "limit": 5, "period": 60 } },
+    { "name": "SAVE_LIMITER", "namespace_id": "1005", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
