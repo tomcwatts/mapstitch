@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mapstitch.tafg1.workers.dev/sitemap.xml
+Sitemap: https://mapstitch.link/sitemap.xml

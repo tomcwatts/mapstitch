@@ -50,7 +50,7 @@ export default function Api() {
           <h2>Quick start</h2>
           <p>
             Plan creation and viewing are public. Management endpoints use the per-plan
-            bearer token returned with stored plans. Replace <code>mapstitch.tafg1.workers.dev</code> with
+            bearer token returned with stored plans. Replace <code>mapstitch.link</code> with
             your own host when self-hosting.
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function Api() {
           <div className="api-code-card">
             <h3>Create a share link</h3>
             <pre>
-              <code>{`curl -X POST https://mapstitch.tafg1.workers.dev/v1/share \\
+              <code>{`curl -X POST https://mapstitch.link/v1/share \\
   -H "Content-Type: application/json" \\
   -d '{
     "title": "SF Afternoon",
@@ -73,7 +73,7 @@ export default function Api() {
           <div className="api-code-card">
             <h3>Create a stored plan</h3>
             <pre>
-              <code>{`curl -X POST https://mapstitch.tafg1.workers.dev/v1/plans \\
+              <code>{`curl -X POST https://mapstitch.link/v1/plans \\
   -H "Content-Type: application/json" \\
   -d '{
     "title": "SF Afternoon",
@@ -132,7 +132,7 @@ export default function Api() {
           <div className="api-code-card">
             <h3>Preview a route</h3>
             <pre>
-              <code>{`curl -X POST https://mapstitch.tafg1.workers.dev/v1/preview-route \\
+              <code>{`curl -X POST https://mapstitch.link/v1/preview-route \\
   -H "Content-Type: application/json" \\
   -d '{
     "stops": [
@@ -145,7 +145,7 @@ export default function Api() {
           <div className="api-code-card">
             <h3>Geocode a place</h3>
             <pre>
-              <code>{`curl "https://mapstitch.tafg1.workers.dev/v1/geocode?q=Coit%20Tower&limit=3"`}</code>
+              <code>{`curl "https://mapstitch.link/v1/geocode?q=Coit%20Tower&limit=3"`}</code>
             </pre>
           </div>
         </div>
@@ -190,7 +190,7 @@ export default function Api() {
             <h3>n8n / Make</h3>
             <ol>
               <li>HTTP Request → POST</li>
-              <li>URL: <code>https://mapstitch.tafg1.workers.dev/v1/share</code></li>
+              <li>URL: <code>https://mapstitch.link/v1/share</code></li>
               <li>Body: JSON (same as the curl example)</li>
               <li>Use the returned <code>url</code> in a message step</li>
             </ol>

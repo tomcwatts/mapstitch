@@ -6,7 +6,7 @@
 
 Give Mapstitch an ordered list of places. It draws the walking route between them and gives you a link. Whoever opens it sees the route, your notes for each stop, and where they are right now. No app and no account.
 
-**[Try it live →](https://mapstitch.tafg1.workers.dev)**
+**[Try it live →](https://mapstitch.link)**
 
 <p align="center">
   <img src="docs/images/share-light.webp" width="270" alt="A shared map of a London walk on a phone: six numbered stops joined by a route, with a list of stops and notes below" />
@@ -46,7 +46,7 @@ GEOAPIFY_API_KEY=your-key
 ## Make a map from code
 
 ```bash
-curl -X POST https://mapstitch.tafg1.workers.dev/v1/share \
+curl -X POST https://mapstitch.link/v1/share \
   -H "Content-Type: application/json" \
   -d '{
     "title": "SF Afternoon",
@@ -58,7 +58,7 @@ curl -X POST https://mapstitch.tafg1.workers.dev/v1/share \
   }'
 ```
 
-Open the `url` in the response. Maps like this one are kept for 90 days. Add `"managed": true` to get a private link for changing or deleting it. See the [API guide](client/public/api.md) for everything else, or point an agent at [`/openapi.json`](https://mapstitch.tafg1.workers.dev/openapi.json). For Claude Code, this repo includes a [ready-made agent](.claude/agents/mapstitch-map-maker.md) that turns itineraries into maps.
+Open the `url` in the response. Maps like this one are kept for 90 days. Add `"managed": true` to get a private link for changing or deleting it. See the [API guide](client/public/api.md) for everything else, or point an agent at [`/openapi.json`](https://mapstitch.link/openapi.json). For Claude Code, this repo includes a [ready-made agent](.claude/agents/mapstitch-map-maker.md) that turns itineraries into maps.
 
 ## How it works
 

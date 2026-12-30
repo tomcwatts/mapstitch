@@ -14,9 +14,11 @@ start charging. Don't upgrade to the paid plan if you want to keep that guarante
 1. Sign in: `npx wrangler login`
 2. Create the database, and replace the `database_id` in `wrangler.jsonc` with the one it prints:
    `npx wrangler d1 create mapstitch`
-3. Create the tables: `npx wrangler d1 migrations apply DB --remote`
-4. Build and deploy: `npm run build && npx wrangler deploy`
-5. Add your free Geoapify key: `npx wrangler secret put GEOAPIFY_API_KEY`
+3. In `wrangler.jsonc`, change `routes` to a domain in your Cloudflare account, or delete it to use the free
+   `workers.dev` address
+4. Create the tables: `npx wrangler d1 migrations apply DB --remote`
+5. Build and deploy: `npm run build && npx wrangler deploy`
+6. Add your free Geoapify key: `npx wrangler secret put GEOAPIFY_API_KEY`
 
 Links use whichever address the site is opened on. To fix them to one domain, add
 `"vars": { "BASE_URL": "https://your-domain.com" }` to `wrangler.jsonc`. Rate limits are set there too.

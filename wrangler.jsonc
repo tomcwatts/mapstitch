@@ -5,6 +5,12 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Replace with your own domain, or delete this line to use only the free workers.dev address.
+  "routes": [{ "pattern": "mapstitch.link", "custom_domain": true }],
+  // Links shared from the workers.dev address must keep working.
+  "workers_dev": true,
+  // Without this, `wrangler dev` acts as the domain above, and local links would open the live site.
+  "dev": { "host": "localhost:8787" },
   // Pages are served as plain files, which is free and unlimited. Only these paths run code.
   "assets": {
     "directory": "./dist",

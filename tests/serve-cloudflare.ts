@@ -38,6 +38,8 @@ const server = spawn(
     "--local",
     "--port",
     "3102",
+    "--host",
+    "localhost:3102",
     "--persist-to",
     state,
     ...Object.entries(vars).flatMap(([name, value]) => ["--var", `${name}:${value}`]),

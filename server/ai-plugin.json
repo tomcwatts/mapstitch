@@ -7,7 +7,7 @@
   "auth": { "type": "none" },
   "api": {
     "type": "openapi",
-    "url": "https://mapstitch.tafg1.workers.dev/openapi.json",
+    "url": "https://mapstitch.link/openapi.json",
     "is_user_authenticated": false
   }
 }
